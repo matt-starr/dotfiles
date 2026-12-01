@@ -25,19 +25,38 @@ return {
     ---@type neotree.Config
     opts = {
         window = {
-            position = "right",
+            position = "left",
             width = function() return last_width end,
             mappings = {
                 ["o"] = function(state)
                 local node = state.tree:get_node()
                 vim.fn.jobstart({ "open", node.path }, { detach = true })
             end,
-                ["<C-h>"] = function() vim.cmd("vertical resize +3") end,
-                ["<C-l>"] = function() vim.cmd("vertical resize -3") end,
+                ["<C-h>"] = function() vim.cmd("vertical resize -3") end,
+                ["<C-l>"] = function() vim.cmd("vertical resize +3") end,
+            },
+        },
+        event_handlers = {
+            {
+                event = "file_opened",
+                handler = function()
+                    require("neo-tree.command").execute({ action = "close" })
+                end,
+            },
+            {
+                event = "neo_tree_buffer_leave",
+                handler = function()
+                    vim.schedule(function()
+                        if vim.bo.filetype == "neo-tree" or vim.api.nvim_win_get_config(0).relative ~= "" then
+                            return
+                        end
+                        require("neo-tree.command").execute({ action = "close" })
+                    end)
+                end,
             },
         },
     },
     keys = {
-        { "<leader>e", ":Neotree toggle<cr>" },
+        { "<leader>e", ":Neotree toggle reveal<cr>" },
     },
 }
