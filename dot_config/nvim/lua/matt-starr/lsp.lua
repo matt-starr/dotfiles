@@ -80,6 +80,13 @@ vim.lsp.enable('clangd')
 -- basedpyright for Python
 -- pip install basedpyright
 vim.lsp.config('basedpyright', {
+  -- Point at the Poetry venv (lives outside the project, so pyright can't find it on its own)
+  before_init = function(_, config)
+    local result = vim.system({ 'poetry', 'env', 'info', '-p' }, { cwd = config.root_dir, text = true }):wait()
+    if result.code == 0 and result.stdout ~= '' then
+      config.settings.python = { pythonPath = vim.trim(result.stdout) .. '/bin/python' }
+    end
+  end,
   settings = {
     basedpyright = {
       analysis = {
@@ -108,7 +115,7 @@ vim.lsp.config('basedpyright', {
     },
   },
 })
--- vim.lsp.enable('basedpyright')
+vim.lsp.enable('basedpyright')
 
 -- rust_analyzer for Rust
 vim.lsp.enable('rust_analyzer')
