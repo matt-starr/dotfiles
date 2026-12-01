@@ -1,6 +1,8 @@
 local options = {
     backup = false,
     colorcolumn = "100",
+    concealcursor = "inc",
+    conceallevel = 2,
     cursorline = true,
     expandtab = true,
     hlsearch = false,

@@ -17,7 +17,12 @@ return {
         end,
     },
     -- render indentations
-    'Yggdroot/indentLine',
+    {
+        'Yggdroot/indentLine',
+        init = function()
+            vim.g.indentLine_setConceal = 0
+        end,
+    },
     -- Quick un/comment code
     {
         'tpope/vim-commentary',
