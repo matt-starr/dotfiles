@@ -30,6 +30,10 @@ bindkey '^[[3;5~' kill-word
 # zsh-autosuggestion completion
 bindkey '^ ' autosuggest-accept
 
+# Make comments and autosuggestions visible (defaults render near-black)
+ZSH_HIGHLIGHT_STYLES[comment]='fg=244'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
 
