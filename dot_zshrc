@@ -40,6 +40,9 @@ source <(fzf --zsh)
 # Add ~/.local/bin to PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# Add ~/.cargo/bin to PATH
+export PATH="$HOME/.cargo/bin:$PATH"
+
 # Named directories: every subdir of ~/code becomes ~name (use: cd ~mhs)
 for d in ~/code/*(N/); do
   hash -d ${d:t}=$d
